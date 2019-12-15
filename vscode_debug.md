@@ -3,7 +3,10 @@ This page introduces you to setting up debugging environment in Visual Studio co
 ## Install and Configure vscode 
 1. download it from here or get it from the snapstore 
 
-Sudo snap install --classic code 
+Sudo snap install --classic code
+
+![These are the extensions you  need](doc/vscode_extensions.png)
+
 
  
 
