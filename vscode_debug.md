@@ -126,17 +126,21 @@ Initial setup
 
  
 
-Repeat 
-
-    1. Build and update so file 
-
-   2. Restart gadgetron 
-
-    3.  Attch to process->select gadgetron and give su rights 
-
-    4. Trigger the so file. 
+**Repeat **
+    1. Build and update so file.
+       a. `make -j4` 
+       b. `sudo make install`
+    2. Restart gadgetron 
+    3. Attach to process->select gadgetron process 
+    4. Create break points in the desire source file. 
+    5. Trigger the corresponding library(.so) file by exectuting it with gadgetron.
 
  
+#Todo
+1. automate gadgetron process finding#
+2. can we speed up build (yes -j8) and completely automate the debug process
+3. git clone of your version
+4. installing cmake, git, visual studio code 
  
 
 ## Use this template 
