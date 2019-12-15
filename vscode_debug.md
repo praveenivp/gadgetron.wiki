@@ -11,6 +11,19 @@ Sudo snap install --classic code
 
 
 ## Configure the project
+
+### Building the debug version
+make sure the installed gadgetron is debug version
+```
+cd gadgetron
+mkdir build
+cd build
+cmake -DCMAKE_BUILD_TYPE=Debug ../
+make
+sudo make install
+
+```
+
 ### cmake tasks
 ### settings.json
 ```
