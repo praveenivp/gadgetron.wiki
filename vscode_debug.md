@@ -5,7 +5,7 @@ This page introduces you to setting up debugging environment in Visual Studio co
 
 Sudo snap install --classic code
 
-![These are the extensions you  need](doc/vscode_extensions.png)
+![These are the extensions you  need](https://raw.githubusercontent.com/praveenivp/gadgetron/master/doc/vscode_extensions.png)
 
 
  
