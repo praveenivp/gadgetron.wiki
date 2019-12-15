@@ -23,7 +23,8 @@ make
 sudo make install
 
 ```
-
+To verify the current build version
+`cat CMakeCache.txt | grep  "CMAKE_BUILD_TYPE"  `
 ### cmake tasks
 ### settings.json
 ```
