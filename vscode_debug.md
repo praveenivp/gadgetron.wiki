@@ -67,11 +67,11 @@ To verify the current build version
 ```
 
 ### Debugging without root
-Usually, the debugger(GDB in this case) needs superuser privilages every time you want to attach it to the gadgetron. This is because of the default kernel's security setting which block a process from spying on an another process. The current setting can be seen through the following command
+Usually, the debugger(GDB in this case) needs superuser privileges every time you want to attach it to the gadgetron. This is because of the default kernel's security setting which block a process from spying on an another process. The current setting can be seen through the following command
 
 `cat /proc/sys/kernel/yama/ptrace_scope `
 
-The default ptrace_scope value of 1 blocks one process from examining and modifying another process unless the second process (child) was started by the first process (parent). However, you relax this security feature for easy debugging by setting it to 0 rather than using elevated privileges every time. 
+The default ptrace_scope value of 1 blocks one process from examining and modifying another process unless the second process (child) was started by the first process (parent). However, you relax this security feature for easy debugging by setting it to 0 rather than using elevated privileges every time. More info on Ptrace_scope flag [here](https://linux-audit.com/protect-ptrace-processes-kernel-yama-ptrace_scope/).
 
 `echo 0 | sudo tee /proc/sys/kernel/yama/ptrace_scope`
 
