@@ -54,7 +54,7 @@ pip3 install git+https://github.com/gadgetron/gadgetron-python.git
 
 Boost
 ------------------------------------
-It is better to download latest boost(jan-2022) and compile and install.
+It is better to download latest boost(jan-2022) and compile and install. `dnf install boost-devel` didn't work.
 ```
 cd ~/Documents/packages
 wget https://boostorg.jfrog.io/artifactory/main/release/1.78.0/source/boost_1_78_0.tar.gz
