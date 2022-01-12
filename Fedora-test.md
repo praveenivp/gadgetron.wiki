@@ -1,7 +1,7 @@
 ## Packages to install
 ```
 sudo dnf groupinstall "Development Tools"
-sudo dnf install lapack-devel openblas-devel cmake pugixml-devel fftw3-devel armadillo-devel hdf5-devel python3-devel rocksdb-devel libxml2-devel libxslt-devel gtest-devel gcc-c++ boost-devel ninja-build htop 
+sudo dnf install lapack-devel openblas-devel cmake pugixml-devel fftw3-devel armadillo-devel hdf5-devel python3-devel rocksdb-devel libxml2-devel libxslt-devel gtest-devel gcc-c++ boost-devel ninja-build  dcmtk-devel htop
 ```
 
 ### no nlohmann-json3 package -> compiling from git
@@ -11,6 +11,18 @@ mkdir ~/Documents/packages && cd ~/Documents/packages
 wget https://github.com/nlohmann/json/archive/refs/tags/v3.10.1.tar.gz
 tar -xf  v3.10.1.tar.gz  && rm v3.10.1.tar.gz
 mkdir json-3.10.1/build && cd json-3.10.1/build
+cmake ..
+make -j4
+sudo make install
+```
+
+### no rangev3 lib
+
+```
+cd ~/Documents/packages
+wget https://github.com/ericniebler/range-v3/archive/refs/tags/0.11.0.tar.gz
+tar -xf  0.11.0.tar.gz && rm 0.11.0.tar.gz
+mkdir range-v3-0.11.0/build && cd range-v3-0.11.0/build
 cmake ..
 make -j4
 sudo make install
@@ -56,33 +68,21 @@ sudo ./b2 --layout=versioned --build-type=complete address-model=64 install -j 2
 
 
 ## build gadgetron and its dep
+* ISMRMRD and others
 ```
-
+cd ~/Documents/packages
+git clone https://github.com/gadgetron/gadgetron.git
+cd gadgetron/docker
+sudo ./build_gadgetron_dependencies.sh
 ```
-
-ISMRMRD and Gadgetron
----------------------
-**The steps may be executed as a regular user.**
-
-* Environment variables for finding Matlab and DCMTK
-    - `export MATLAB_ROOT=/usr/local/MATLAB/R2013a`
-    - `export DCMTK_HOME=/usr/local/dcmtk/3.6.0`
-* Create install directory
-    - `mkdir ~/local`
-* Switch GCC to 4.9.1
-    - `scl enable devtoolset-7 bash`
-* ISMRMRD
-    - `git clone https://github.com/ismrmrd/ismrmrd.git`
-    - `cd ismrmrd`
-    - `mkdir build; cd build`
-    - `cmake -D CMAKE_INSTALL_PREFIX=~/local -D CMAKE_PREFIX_PATH=~/local/ ../`
-    - `make;make install`
 * Gadgetron
-    - `git clone https://github.com/gadgetron/gadgetron.git`
-    - `cd gadgetron`
-    - `mkdir build; cd build`
-    - `cmake -D CMAKE_INSTALL_PREFIX=~/local -D CMAKE_PREFIX_PATH=~/local/ ../`
-    - `make; make install`
+```
+cd ~/Documents/packages/gadgetron
+mkdir build && cd build
+cmake ..
+make -j4
+sudo make install
+```
 
 Environment Variables
 ---------------------
