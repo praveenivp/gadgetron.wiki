@@ -64,9 +64,6 @@ cd boost_1_78_0
 sudo ./b2 --layout=versioned --build-type=complete address-model=64 install -j 20
 ```
 
-## setup vscode :[link](https://code.visualstudio.com/docs/setup/linux#_rhel-fedora-and-centos-based-distributions)
-
-
 ## build gadgetron and its dep
 * ISMRMRD and others
 ```
@@ -84,11 +81,31 @@ make -j4
 sudo make install
 ```
 
-Environment Variables
+### bart
+```
+sudo dnf install atlas-devel
+cd ~/Documents/packages
+git clone https://github.com/mrirecon/bart
+cd bart 
+make
+```
+## setup vscode :[link](https://code.visualstudio.com/docs/setup/linux#_rhel-fedora-and-centos-based-distributions)
+
+My Environment Variables
 ---------------------
 The final step is to add/modify a few environment variables in your `~/.bashrc` file:
+```
+#alias for spiral_data 
+alias Siemens2ismrmrd='siemens_to_ismrmrd -m ~/Documents/packages/SpiralRecoGadget/parameter_maps/IsmrmrdParameterMap_peSpiral_VE11E.xml -x ~/Documents/packages/SpiralRecoGadget/parameter_maps/Ism>
 
-    export GADGETRON_HOME=/usr/local/gadgetron
-    export ISMRMRD_HOME=/usr/local
-    export PATH=$PATH:$GADGETRON_HOME/bin:$ISMRMRD_HOME/bin
-    export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$GADGETRON_HOME/lib:$ISMRMRD_HOME/lib
+# paths for ismrmrd and gadgetron
+export GADGETRON_HOME=/usr/local/gadgetron
+export ISMRMRD_HOME=/usr/local
+export PATH=$PATH:$GADGETRON_HOME/bin:$ISMRMRD_HOME/bin
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$GADGETRON_HOME/lib:$ISMRMRD_HOME/lib
+
+#BART
+export TOOLBOX_PATH=/home/gadgetron/Documents/packages/bar
+export PATH=$TOOLBOX_PATH:$PATH
+
+```
