@@ -109,3 +109,13 @@ export TOOLBOX_PATH=/home/gadgetron/Documents/packages/bar
 export PATH=$TOOLBOX_PATH:$PATH
 
 ```
+## sshd config for connecting with old windows(Syngo)
+Add first two lines before the `Include` line to enable old protocol(Security Risk!). More Info [here](https://unix.stackexchange.com/questions/679451/sshd-no-hostkey-alg-fixed-but-still-confused)
+```
+HostKeyAlgorithms +ssh-rsa
+PubkeyAcceptedKeyTypes +ssh-rsa
+
+# To modify the system-wide sshd configuration, create a  *.conf  file under
+#  /etc/ssh/sshd_config.d/  which will be automatically included below
+Include /etc/ssh/sshd_config.d/*.conf
+```
