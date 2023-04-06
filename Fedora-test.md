@@ -1,8 +1,8 @@
 ## Packages to install
 ```
-sudo dnf update
-sudo dnf groupinstall "Development Tools"
-sudo dnf install lapack-devel openblas-devel cmake pugixml-devel fftw3-devel armadillo-devel hdf5-devel python3-devel rocksdb-devel libxml2-devel wget libxslt-devel gtest-devel gcc-c++ ninja-build  dcmtk-devel htop ninja-build
+sudo dnf -y update
+sudo dnf -y groupinstall "Development Tools"
+sudo dnf -y install lapack-devel openblas-devel cmake pugixml-devel fftw3-devel armadillo-devel hdf5-devel python3-devel rocksdb-devel libxml2-devel wget libxslt-devel gtest-devel gcc-c++ ninja-build  dcmtk-devel htop ninja-build nano range-v3-devel boost-devel libcurl-devel gmock-devel 
 ```
 
 ### no nlohmann-json3 package -> compiling from git
@@ -21,8 +21,8 @@ sudo ninja install
 
 ```
 cd ~/Documents/packages
-wget https://github.com/ericniebler/range-v3/archive/refs/tags/0.11.0.tar.gz
-tar -xf  0.11.0.tar.gz && rm 0.11.0.tar.gz
+wget https://github.com/HowardHinnant/date/archive/refs/tags/v3.0.1.tar.gz
+tar -xf  v3.0.1.tar.gz && rm v3.0.1.tar.gz
 mkdir range-v3-0.11.0/build && cd range-v3-0.11.0/build
 cmake -GNinja ..
 ninja
@@ -59,7 +59,7 @@ It is better to download latest boost(jan-2022) and compile and install. `dnf in
 ```
 cd ~/Documents/packages
 wget https://boostorg.jfrog.io/artifactory/main/release/1.78.0/source/boost_1_78_0.tar.gz
-tar xvf ./boost_1_78_0.tar.gz
+tar -xf ./boost_1_78_0.tar.gz
 cd boost_1_78_0
 ./bootstrap.sh
 sudo ./b2 --layout=versioned --build-type=complete address-model=64 install -j 20
@@ -68,10 +68,12 @@ sudo ./b2 --layout=versioned --build-type=complete address-model=64 install -j 2
 ## build gadgetron and its dep
 * ISMRMRD and others
 ```
-cd ~/Documents/packages
-git clone https://github.com/gadgetron/gadgetron.git
-cd gadgetron/docker
-sudo ./build_gadgetron_dependencies.sh
+wget https://github.com/ismrmrd/ismrmrd/archive/refs/tags/v1.13.4.tar.gz
+tar -xf v1.13.4.tar.gz
+cd ismrmrd-1.13.4/
+mkdir build && cd build
+cmake -GNinja .. && ninja && sudo ninja install
+
 ```
 * Gadgetron
 ```
@@ -81,6 +83,21 @@ cmake -GNinja ..
 ninja
 sudo ninja install
 ```
+
+
+#### bad files in gadgetorn source (4.1) while compiling with gcc12
+```
+inlcude <limits.h> in some file in core/io/from_string.h
+/install_packages/gadgetron-4.1/gadgets/dicom/DicomFinishGadget.h:24 -> macros to #include<cstdio>
+/install_packages/gadgetron-4.1/gadgets/dicom/dicom_ismrmrd_utility.h: same here
+/install_packages/gadgetron-4.1/apps/gadgetron/paths.cpp  missing #include<memory>
+
+
+in Types.h <boost/optional/optional_io.hpp> //one test compilration fails
+
+
+```
+
 
 ### bart
 ```
