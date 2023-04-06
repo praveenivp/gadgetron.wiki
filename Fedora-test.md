@@ -2,7 +2,7 @@
 ```
 sudo dnf update
 sudo dnf groupinstall "Development Tools"
-sudo dnf install lapack-devel openblas-devel cmake pugixml-devel fftw3-devel armadillo-devel hdf5-devel python3-devel rocksdb-devel libxml2-devel wget libxslt-devel gtest-devel gcc-c++ ninja-build  dcmtk-devel htop
+sudo dnf install lapack-devel openblas-devel cmake pugixml-devel fftw3-devel armadillo-devel hdf5-devel python3-devel rocksdb-devel libxml2-devel wget libxslt-devel gtest-devel gcc-c++ ninja-build  dcmtk-devel htop ninja-build
 ```
 
 ### no nlohmann-json3 package -> compiling from git
@@ -12,9 +12,9 @@ mkdir ~/Documents/packages && cd ~/Documents/packages
 wget https://github.com/nlohmann/json/archive/refs/tags/v3.10.1.tar.gz
 tar -xf  v3.10.1.tar.gz  && rm v3.10.1.tar.gz
 mkdir json-3.10.1/build && cd json-3.10.1/build
-cmake ..
-make -j4
-sudo make install
+cmake -GNinja ..
+ninja
+sudo ninja install
 ```
 
 ### no rangev3 lib
@@ -24,9 +24,9 @@ cd ~/Documents/packages
 wget https://github.com/ericniebler/range-v3/archive/refs/tags/0.11.0.tar.gz
 tar -xf  0.11.0.tar.gz && rm 0.11.0.tar.gz
 mkdir range-v3-0.11.0/build && cd range-v3-0.11.0/build
-cmake ..
-make -j4
-sudo make install
+cmake -GNinja ..
+ninja
+sudo ninja install
 ```
 
 ## Rest of the Python "stuff"
@@ -77,9 +77,9 @@ sudo ./build_gadgetron_dependencies.sh
 ```
 cd ~/Documents/packages/gadgetron
 mkdir build && cd build
-cmake ..
-make -j4
-sudo make install
+cmake -GNinja ..
+ninja
+sudo ninja install
 ```
 
 ### bart
