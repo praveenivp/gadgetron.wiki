@@ -10,6 +10,8 @@ From: debian:bookworm
 
 %post
     apt update
+    #set environment locale
+    apt install -y locales && localedef -i en_US -c -f UTF-8 -A /usr/share/locale/locale.alias en_US.UTF-8
     apt install -y pkg-config build-essential 
     apt install -y git libomp-dev libblas-dev liblapack-dev liblapacke-dev cmake libpugixml-dev libfftw3-dev libarmadillo-dev libhdf5-dev python3-dev python3-pip librocksdb-dev libxml2-dev wget libxslt1-dev libgtest-dev libgmock-dev g++ ninja-build htop nano libboost-dev libcurl4-openssl-dev
 
@@ -72,6 +74,12 @@ From: debian:bookworm
 %help
     This is a text file to be displayed with the run-help command.
 
+```
+
+locale
+```
+ENV LANG en_US.UTF-8
+ENV LC_ALL en_US.UTF-8```
 ```
 
 ### undocumented steps
