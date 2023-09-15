@@ -1,33 +1,77 @@
-## bash history
-need cleanup!!
+## apptainer recipe
+need locale, env,ismrmrdviewer
 ```
-#install vm guest addition
-cd /media/cdrom0   
-bash autorun.sh 
+Bootstrap: docker
+From: debian:bookworm
 
-#install basics
-sudo apt update
-sudo apt install build-essential 
-sudo apt install git libomp-dev pkgconfig libblas-dev liblapack-dev cmake libpugixml-dev libfftw3-dev libarmadillo-dev libhdf5-dev python3-dev python3-pip librocksdb-dev libxml2-dev wget libxslt1-dev libgtest-dev libgmock-dev g++ ninja-build htop nano libboost-dev libcurl4-openssl-dev
+%pre
+    echo "This is a scriptlet that will be executed on the host, as root before"
+    echo "the container has been bootstrapped. This section is not commonly used."
 
-# vscode
-sudo apt install flatpak
-sudo apt install gnupg2 software-properties-common apt-transport-https curl
-flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
-flatpak install flathub com.visualstudio.code
-flatpak run com.visualstudio.code
+%post
+    apt update
+    apt install -y pkg-config build-essential 
+    apt install -y git libomp-dev libblas-dev liblapack-dev liblapacke-dev cmake libpugixml-dev libfftw3-dev libarmadillo-dev libhdf5-dev python3-dev python3-pip librocksdb-dev libxml2-dev wget libxslt1-dev libgtest-dev libgmock-dev g++ ninja-build htop nano libboost-dev libcurl4-openssl-dev
 
-# other gadgetron dep
-   41  sudo apt install librange-v3-dev libboost-all-dev nlohmann-json3-dev libismrmrd-dev 
-   51  sudo apt install python3-pip
-   56  sudo apt install python3-Cython python3-matplotlib python3-numpy python3-opencv-python-headless python3-pydicom python3-Pillow python3-pyxb python3-scikit-image python3-scikit-learn python3-scipy python3-sympy python3-tk
-   58  sudo apt install python3-matplotlib python3-numpy python3-pydicom python3-scipy python3-sympy python3-tk
+    apt install -y librange-v3-dev libboost-all-dev nlohmann-json3-dev libismrmrd-dev 
+    apt install -y python3-pip python3-full golang
+    apt install -y python3-matplotlib python3-numpy python3-pydicom python3-scipy python3-sympy python3-tk
+
+    mkdir -p /packages && cd /packages
+
+    #install datelib
+    wget https://github.com/HowardHinnant/date/archive/refs/tags/v3.0.1.tar.gz -O libdate.tar.gz
+    tar -xf libdate.tar.gz
+    cp -r date-3.0.1/include/* /usr/include/
+
+    #install newer ismrmrd
+    wget https://github.com/ismrmrd/ismrmrd/archive/refs/tags/v1.13.7.tar.gz -O ismrmrd.tar.gz
+    tar -xf ismrmrd.tar.gz
+    cd ismrmrd-1.13.7 && mkdir build && cd build
+    cmake -GNinja -DCMAKE_BUILD_TYPE=Release ..
+    ninja
+    ninja install
 
 
-   66  mkdir -p packages
-   67  cd packages/
-   70  git clone https://github.com/praveenivp/gadgetron.git
-   71  cd gadgetron/ && mkdir build && cd build/
+
+    cd /packages
+ #   python3 -m venv /venv
+    #source /venv/bin/activate
+  #  pip3 install git+https://github.com/ismrmrd/ismrmrdviewer.git
+
+
+
+    cd /packages
+    git clone https://github.com/praveenivp/gadgetron.git
+    cd gadgetron/ && mkdir build && cd build/
+    cmake -GNinja -DCMAKE_BUILD_TYPE=Release ..
+    ninja
+    ninja install
+
+
+    cd /packages
+    wget https://github.com/ismrmrd/siemens_to_ismrmrd/archive/refs/tags/v1.2.11.tar.gz -O siemens_ismrmrd.tar.gz
+    tar -xf siemens_ismrmrd.tar.gz
+    cd siemens_to_ismrmrd-1.2.11  && mkdir build && cd build
+    cmake -GNinja -DCMAKE_BUILD_TYPE=Release ..
+    ninja
+    ninja install
+
+    cd /packages
+    git clone https://github.com/ismrmrd/mrd-storage-server.git
+    cd mrd-storage-server
+    go build
+    cp mrd-storage-server /usr/local/bin
+
+
+%environment
+    LUKE=goodguy
+    VADER=badguy
+    HAN=someguy
+
+%help
+    This is a text file to be displayed with the run-help command.
+
 ```
 
 ### undocumented steps
