@@ -1,4 +1,5 @@
 ```
+
 Bootstrap:docker
 From: nvidia/cuda:12.3.2-devel-ubuntu22.04
 
@@ -34,14 +35,6 @@ From: nvidia/cuda:12.3.2-devel-ubuntu22.04
     ninja install
 
 
-
-    cd /packages
- #   python3 -m venv /venv
-    #source /venv/bin/activate
-  #  pip3 install git+https://github.com/ismrmrd/ismrmrdviewer.git
-
-
-
     cd /packages
     git clone https://github.com/praveenivp/gadgetron.git
     cd gadgetron/ && mkdir build && cd build/
@@ -71,6 +64,13 @@ From: nvidia/cuda:12.3.2-devel-ubuntu22.04
     CUDA_BASE=/usr/local/cuda CUDA=1 make -j$(nproc)
 
 
+    cd /packages
+    python3 -m venv /venv_gadgetron
+     . venv_gadgetron/bin/activate
+     pip install gadgetron
+     export GIT_LFS_SKIP_SMUDGE=1
+     pip install git+https://github.com/btasdelen/ismrmrdviewer.git
+
 %environment
         ENV LANG en_US.UTF-8
         ENV LC_ALL en_US.UTF-8
@@ -84,6 +84,11 @@ From: nvidia/cuda:12.3.2-devel-ubuntu22.04
         export TOOLBOX_PATH=/home/gadgetron/Documents/packages/bar
         export PATH=$TOOLBOX_PATH:$PATH
 
+%runscript
+   . /packages/venv_gadgetron/bin/activate
+   gadgetron
+
 %help
-    This is a text file to be displayed with the run-help command.
+    It is a gadgetron container. all the sources are in /packages/. make sure to activate venv for python support 
+
 ```
