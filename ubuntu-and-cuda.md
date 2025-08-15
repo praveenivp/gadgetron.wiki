@@ -72,21 +72,19 @@ From: nvidia/cuda:12.3.2-devel-ubuntu22.04
      pip install git+https://github.com/btasdelen/ismrmrdviewer.git
 
 %environment
-        ENV LANG en_US.UTF-8
-        ENV LC_ALL en_US.UTF-8
         # paths for ismrmrd and gadgetron
-        export GADGETRON_HOME=/usr/local/gadgetron
+        export GADGETRON_HOME=/usr/local
         export ISMRMRD_HOME=/usr/local
         export PATH=$PATH:$GADGETRON_HOME/bin:$ISMRMRD_HOME/bin
         export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$GADGETRON_HOME/lib:$ISMRMRD_HOME/lib
 
         #BART
-        export TOOLBOX_PATH=/home/gadgetron/Documents/packages/bar
+        export TOOLBOX_PATH=/home/gadgetron/Documents/packages/bart-0.9.00
         export PATH=$TOOLBOX_PATH:$PATH
 
-%runscript
-   . /packages/venv_gadgetron/bin/activate
-   gadgetron
+#%runscript
+#   . /packages/venv_gadgetron/bin/activate
+#   gadgetron
 
 %help
     It is a gadgetron container. all the sources are in /packages/. make sure to activate venv for python support 
